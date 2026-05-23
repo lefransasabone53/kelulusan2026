@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Kelulusan SD Muhammadiyah Metro Pusat</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .bg-navy { background-color: #0B192C; }
+        .bg-navy-light { background-color: #1E3E62; }
+        .text-gold { color: #F1C40F; }
+        .border-gold { border-color: #F1C40F; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col justify-between">
+
+    <!-- Header / Navbar -->
+    <header class="bg-navy text-white py-6 px-4 shadow-lg border-b-4 border-gold">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between text-center sm:text-left gap-4">
+            <div>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-wide">SD MUHAMMADIYAH METRO PUSAT</h1>
+                <p class="text-xs sm:text-sm text-gray-300 mt-1">Penerimaan Guru dan Tenaga Kebersihan Tahun 2026</p>
+            </div>
+            <div class="text-xs bg-navy-light px-3 py-2 rounded border border-gray-600 text-gray-200">
+                Kampus 1 (Depan Polres)
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow flex items-center justify-center p-4 my-6">
+        
+        <!-- LOGIN CARD -->
+        <div id="loginCard" class="bg-white shadow-2xl rounded-2xl max-w-md w-full p-6 sm:p-8 border border-gray-200 transition-all duration-300">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-navy text-white rounded-full flex items-center justify-center mx-auto mb-3 shadow-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                    </svg>
+                </div>
+                <h2 class="text-xl font-bold text-navy">Cek Status Kelulusan</h2>
+                <p class="text-xs text-gray-500 mt-1">Silakan masuk menggunakan data pendaftaran Anda</p>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1">Nama Lengkap</label>
+                    <input type="text" id="username" required autocomplete="off"
+                        class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent outline-none transition text-sm"
+                        placeholder="CONTOH: HARIS FADLILAH">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1">Password (Tanggal Lahir)</label>
+                    <input type="text" id="password" required maxlength="8" autocomplete="off"
+                        class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent outline-none transition text-sm tracking-widest"
+                        placeholder="DDMMYYYY (Contoh: 01042003)">
+                </div>
+                
+                <div id="errorMessage" class="text-red-500 text-xs font-medium hidden bg-red-50 p-2.5 rounded-lg border border-red-200">
+                    Nama lengkap atau password salah. Periksa kembali data Anda.
+                </div>
+
+                <button type="submit" 
+                    class="w-full bg-navy hover:bg-navy-light text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:shadow-lg transition duration-200 text-sm">
+                    Lihat Hasil Tes
+                </button>
+            </form>
+        </div>
+
+        <!-- RESULT CARD (HIDDEN BY DEFAULT) -->
+        <div id="resultCard" class="bg-white shadow-2xl rounded-2xl max-w-2xl w-full p-6 sm:p-8 border border-gray-200 hidden transition-all duration-300">
+            <div class="border-b border-gray-200 pb-4 mb-6 flex justify-between items-center">
+                <h2 class="text-lg font-bold text-navy">Hasil Seleksi Rekrutmen</h2>
+                <button onclick="logout()" class="text-xs font-medium text-red-600 hover:text-red-800 transition flex items-center gap-1 bg-red-50 px-2.5 py-1.5 rounded-md border border-red-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg> Keluar
+                </button>
+            </div>
+
+            <!-- Biodata Pelamar -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-gray-50 p-4 rounded-xl border border-gray-100 mb-6 text-sm">
+                <div>
+                    <span class="block text-xs text-gray-400 font-medium uppercase">Nama Lengkap</span>
+                    <span id="resNama" class="font-semibold text-gray-800 text-base"></span>
+                </div>
+                <div>
+                    <span class="block text-xs text-gray-400 font-medium uppercase">Formasi Jabatan</span>
+                    <span id="resFormasi" class="font-semibold text-gray-800 text-base"></span>
+                </div>
+            </div>
+
+            <!-- Status Kelulusan Box -->
+            <div id="statusBox" class="p-6 rounded-xl text-center mb-6 border">
+                <span class="block text-xs uppercase tracking-widest font-bold mb-1 opacity-70">STATUS KELULUSAN</span>
+                <h3 id="resStatus" class="text-3xl font-extrabold tracking-wide"></h3>
+            </div>
+
+            <!-- Informasi Tambahan (Hanya muncul jika LULUS) -->
+            <div id="infoLulus" class="hidden bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-emerald-950 text-sm space-y-2">
+                <div class="flex items-center gap-2 font-bold text-emerald-800 border-b border-emerald-200 pb-1.5 mb-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                    </svg>
+                    AGENDA WAJIB BAGI PESERTA LULUS:
+                </div>
+                <p>Bagi pelamar yang dinyatakan <strong>LULUS</strong>, diharapkan kehadirannya pada:</p>
+                <table class="w-full text-left my-2 text-xs sm:text-sm">
+                    <tr class="align-top"><td class="w-20 font-medium py-1">Hari/Tgl</td><td class="py-1">: Senin, 25 Mei 2026</td></tr>
+                    <tr class="align-top"><!-- Waktu --><td class="font-medium py-1">Waktu</td><td class="py-1">: 10.00 WIB – selesai</td></tr>
+                    <tr class="align-top"><td class="font-medium py-1">Tempat</td><td class="py-1">: Ruang Kepala Sekolah Kampus 1 SD Muhammadiyah Metro Pusat (Depan Polres)</td></tr>
+                </table>
+            </div>
+
+            <!-- Informasi Tambahan (Hanya muncul jika TIDAK LULUS) -->
+            <div id="infoGagal" class="hidden bg-red-50 border border-red-200 p-4 rounded-xl text-red-900 text-sm text-center">
+                <p>Terima kasih telah berpartisipasi dalam proses seleksi ini. Tetap semangat dan semoga sukses di kesempatan lain waktu.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-gray-400 py-4 text-center text-xs border-t border-gray-800">
+        &copy; 2026 Panitia Panitia Rekrutmen SD Muhammadiyah Metro Pusat. All Rights Reserved.
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Database Pelamar
+        const pesertaDatabase = [
+            { no: 1, password: "07061997", nama: "AJENG GIOVANI ANGGASTA", formasi: "GURU", status: "TIDAK LULUS" },
+            { no: 2, password: "28052004", nama: "ANGGELINA HAPSARY", formasi: "GURU", status: "TIDAK LULUS" },
+            { no: 3, password: "05092000", nama: "ANISA SEPTIANI", formasi: "GURU", status: "TIDAK LULUS" },
+            { no: 4, password: "31071997", nama: "ELISA ANGRAINI", formasi: "GURU", status: "TIDAK LULUS" },
+            { no: 5, password: "19092003", nama: "GESTI ADE SEVITA", formasi: "GURU", status: "TIDAK LULUS" },
+            { no: 6, password: "01042003", nama: "HARIS FADLILAH", formasi: "GURU", status: "LULUS" },
+            { no: 7, password: "13012001", nama: "KURNIA HARDIANTI", formasi: "GURU", status: "TIDAK LULUS" },
+            { no: 8, password: "16082003", nama: "LATIFATUL NURHASANAH", formasi: "GURU", status: "TIDAK LULUS" },
+            { no: 9, password: "16122001", nama: "LINCHIANI FITRIA", formasi: "GURU", status: "TIDAK LULUS" },
+            { no: 10, password: "18051999", nama: "MELISA TRIANAWATI", formasi: "GURU", status: "LULUS" },
+            { no: 11, password: "18062002", nama: "NURMA YUNIA MAHARANI", formasi: "GURU", status: "TIDAK LULUS" },
+            { no: 12, password: "15122000", nama: "NURUL FITRIANI", formasi: "GURU", status: "TIDAK LULUS" },
+            { no: 13, password: "16062004", nama: "RICHIA DEHA AZIZAH", formasi: "GURU", status: "TIDAK LULUS" },
+            { no: 14, password: "07072003", nama: "UFARA ALFADILA", formasi: "GURU", status: "TIDAK LULUS" },
+            { no: 15, password: "11022000", nama: "WINDA CINDY ANTIKA", formasi: "GURU", status: "TIDAK LULUS" },
+            { no: 16, password: "16072003", nama: "ZAHRA TURRIZA", formasi: "GURU", status: "TIDAK LULUS" },
+            { no: 17, password: "11062000", nama: "RETNO PALUPI", formasi: "GURU", status: "TIDAK LULUS" },
+            { no: 18, password: "28081995", nama: "ABDUL MANAN", formasi: "TENAGA KEBERSIHAN", status: "LULUS" }
+        ];
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const usernameInput = document.getElementById('username').value.trim().toLowerCase().replace(/\s+/g, ' ');
+            const passwordInput = document.getElementById('password').value.trim();
+            const errorMsg = document.getElementById('errorMessage');
+
+            // Cari peserta di database
+            const user = pesertaDatabase.find(p => 
+                p.nama.toLowerCase().replace(/\s+/g, ' ') === usernameInput && 
+                p.password === passwordInput
+            );
+
+            if (user) {
+                errorMsg.classList.add('hidden');
+                tampilkanHasil(user);
+            } else {
+                errorMsg.classList.remove('hidden');
+            }
+        }
+
+        function tampilkanHasil(user) {
+            // Sembunyikan form login, tampilkan halaman hasil
+            document.getElementById('loginCard').classList.add('hidden');
+            const resultCard = document.getElementById('resultCard');
+            resultCard.classList.remove('hidden');
+
+            // Set data teks
+            document.getElementById('resNama').innerText = user.nama;
+            document.getElementById('resFormasi').innerText = user.formasi;
+            document.getElementById('resStatus').innerText = user.status;
+
+            const statusBox = document.getElementById('statusBox');
+            const infoLulus = document.getElementById('infoLulus');
+            const infoGagal = document.getElementById('infoGagal');
+
+            // Kondisional styling berdasarkan status kelulusan
+            if (user.status === "LULUS") {
+                statusBox.className = "p-6 rounded-xl text-center mb-6 border bg-emerald-100 border-emerald-300 text-emerald-800";
+                infoLulus.classList.remove('hidden');
+                infoGagal.classList.add('hidden');
+            } else {
+                statusBox.className = "p-6 rounded-xl text-center mb-6 border bg-rose-100 border-rose-300 text-rose-800";
+                infoGagal.classList.remove('hidden');
+                infoLulus.classList.add('hidden');
+            }
+        }
+
+        function logout() {
+            // Reset form input
+            document.getElementById('loginForm').reset();
+            document.getElementById('errorMessage').classList.add('hidden');
+            
+            // Tukar tampilan card
+            document.getElementById('resultCard').classList.add('hidden');
+            document.getElementById('loginCard').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
